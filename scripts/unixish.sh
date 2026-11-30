@@ -16,7 +16,7 @@ _dl_name=
 _dl_path=
 _dl_url=
 
-case $RUNNER_OS in
+case "$RUNNER_OS" in
   Linux)
     _os='linux'
     ;;
@@ -31,7 +31,7 @@ case $RUNNER_OS in
     ;;
 esac
 
-case $RUNNER_ARCH in
+case "$RUNNER_ARCH" in
   'X86')
     _arch='386'
     ;;
@@ -57,7 +57,7 @@ _root_name="yq_${_os}_${_arch}"
 echo "Creating temporary directory $RUNNER_TEMP/${_root_name}"
 mkdir -p "$RUNNER_TEMP/${_root_name}"
 
-if [[ $DL_COMPRESSED == 'true' ]]; then
+if [[ "$DL_COMPRESSED" == 'true' ]]; then
   _dl_name="${_root_name}.tar.gz"
   _dl_path="$RUNNER_TEMP/${_dl_name}"
 else
@@ -85,7 +85,7 @@ curl -L "${_dl_url}" -o "${_dl_path}"
 
 echo '::endgroup::'
 
-if [[ $DL_COMPRESSED == 'true' ]]; then
+if [[ "$DL_COMPRESSED" == 'true' ]]; then
   echo '::group::Expanding archive'
   tar -xzv -C "$RUNNER_TEMP/${_root_name}" -f "${_dl_path}"
   echo "Removing ${_dl_path}"
@@ -107,6 +107,7 @@ echo "Removing $RUNNER_TEMP/${_root_name}"
 rm -rf "$RUNNER_TEMP/${_root_name}"
 
 echo "Adding $RUNNER_TOOL_CACHE/yq to path..."
-echo "$RUNNER_TOOL_CACHE/yq" >> $GITHUB_PATH
+safe=$(printf '%s' "$RUNNER_TOOL_CACHE/yq" | tr -d '\n\r')
+echo "$safe" >> "$GITHUB_PATH"
 
 echo '::endgroup::'

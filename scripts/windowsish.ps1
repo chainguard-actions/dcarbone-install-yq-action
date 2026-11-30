@@ -94,6 +94,7 @@ Write-Host "Removing $Env:RUNNER_TEMP\${_root_name}"
 Remove-Item -Force -Recurse -Path "$Env:RUNNER_TEMP\${_root_name}"
 
 Write-Host "Adding $Env:RUNNER_TOOL_CACHE\yq\ to path..."
-Add-Content "$Env:GITHUB_PATH" "$Env:RUNNER_TOOL_CACHE\yq\"
+$_safe_path = "$Env:RUNNER_TOOL_CACHE\yq\" -replace "[`r`n]", ""
+Add-Content "$Env:GITHUB_PATH" "$_safe_path"
 
 Write-Host "::endgroup::"

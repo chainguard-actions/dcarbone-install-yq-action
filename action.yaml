@@ -52,9 +52,9 @@ runs:
       run: |
         _yq_bin="$(which yq)"
         if [ -f "${_yq_bin}" ]; then
-          echo "found=true" >> $GITHUB_OUTPUT
+          echo "found=true" >> "$GITHUB_OUTPUT"
         else
-          echo "found=false" >> $GITHUB_OUTPUT
+          echo "found=false" >> "$GITHUB_OUTPUT"
         fi
     - name: 'Install yq - Unix-ish'
       if: (runner.os == 'Linux' || runner.os == 'macOS') && (steps.yq-check-unix.outputs.found == 'false' || inputs.force == 'true')
@@ -62,7 +62,7 @@ runs:
       env:
         DL_COMPRESSED: "${{ inputs.download-compressed == 'true' }}"
         YQ_VERSION: '${{ inputs.version }}'
-      run: $GITHUB_ACTION_PATH/scripts/unixish.sh
+      run: '"$GITHUB_ACTION_PATH/scripts/unixish.sh"'
     - name: 'Check for yq - Windows-ish'
       id: yq-check-windows
       if: runner.os == 'Windows'
@@ -83,4 +83,4 @@ runs:
       env:
         DL_COMPRESSED: "${{ inputs.download-compressed == 'true' }}"
         YQ_VERSION: '${{ inputs.version }}'
-      run: '& $Env:GITHUB_ACTION_PATH\scripts\windowsish.ps1'
+      run: '& "$Env:GITHUB_ACTION_PATH\scripts\windowsish.ps1"'
